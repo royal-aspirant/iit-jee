@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JEE 2027 Countdown</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  background: radial-gradient(circle at top, #1e1b4b, #020617);
+  height: 100vh;
+}
+
+/* Header */
+.header {
+  margin-top: 30px;
+  font-size: 28px;
+  color: #facc15;
+}
+
+/* Title */
+h1 {
+  margin-top: 10px;
+  font-size: 32px;
+  color: #c084fc;
+}
+
+/* Slogan */
+.slogan {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Cards */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 70px;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 280px;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 1);
+}
+
+h2 {
+  color: #a855f7;
+}
+
+.time {
+  font-size: 26px;
+  margin-top: 15px;
+}
+
+/* Footer */
+.footer {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  font-size: 14px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🎯 Target: IIT Bombay 🚀</div>
+
+<h1>Your Journey to Excellence Begins Now</h1>
+
+<div id="slogan" class="slogan"></div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>JEE Mains</h2>
+    <div id="mains" class="time"></div>
+  </div>
+
+  <div class="card">
+    <h2>JEE Advanced</h2>
+    <div id="adv" class="time"></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Stay consistent. Every second counts.
+</div>
+
+<script>
+// 🔥 Countdown
+function updateCountdown() {
+  const now = new Date();
+
+  const mainsDate = new Date("January 20, 2027 00:00:00");
+  const advDate = new Date("May 10, 2027 00:00:00");
+
+  function getTimeLeft(target) {
+    const diff = target - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  document.getElementById("mains").innerText = getTimeLeft(mainsDate);
+  document.getElementById("adv").innerText = getTimeLeft(advDate);
+}
+setInterval(updateCountdown, 1000);
+
+
+// 💬 Daily Changing Slogan
+const slogans = [
+  "No excuses. Just results.",
+  "Small progress daily = Big success.",
+  "Discipline beats motivation.",
+  "Your future is created today.",
+  "Focus now. Flex later.",
+  "Consistency is your superpower.",
+  "Dream IIT, Work like a machine.",
+  "Pain is temporary, rank is forever.",
+  "You vs You. Win it.",
+  "Do it tired. Do it anyway."
+];
+
+// change based on date
+const today = new Date();
+const index = today.getDate() % slogans.length;
+
+document.getElementById("slogan").innerText = slogans[index];
+
+</script>
+
+</body>
+</html>
